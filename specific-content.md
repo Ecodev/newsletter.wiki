@@ -4,11 +4,13 @@ To achieve this you have to use the condition-tags in combination with SQL-recip
 
 Example SQL-recipient:
 
-    SELECT email,
-    FIND_IN_SET(1 ,fe_users.usergroup) as grp_one,
-    FIND_IN_SET(2 ,fe_users.usergroup) as grp_two
-    FROM fe_users
-    WHERE deleted = 0 AND disable = 0 AND tx_newsletter_bounce < 10;
+```sql
+SELECT email,
+FIND_IN_SET(1 ,fe_users.usergroup) as grp_one,
+FIND_IN_SET(2 ,fe_users.usergroup) as grp_two
+FROM fe_users
+WHERE deleted = 0 AND disable = 0 AND tx_newsletter_bounce < 10;
+```
 
 Example newsletter-content:
 
@@ -23,5 +25,6 @@ Example newsletter-content:
     ###:ENDIF:###
 
 To be continued...
+
 * automatic Conditions with TS
 * more complex group-conditions
