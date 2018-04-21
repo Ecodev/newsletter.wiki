@@ -6,8 +6,8 @@ Example SQL-recipient:
 
 ```sql
 SELECT email,
-FIND_IN_SET(1 ,fe_users.usergroup) as grp_one,
-FIND_IN_SET(2 ,fe_users.usergroup) as grp_two
+FIND_IN_SET(1 ,fe_users.usergroup) as group_one,
+FIND_IN_SET(2 ,fe_users.usergroup) as group_two
 FROM fe_users
 WHERE deleted = 0 AND disable = 0 AND tx_newsletter_bounce < 10;
 ```
@@ -15,12 +15,14 @@ WHERE deleted = 0 AND disable = 0 AND tx_newsletter_bounce < 10;
 Example newsletter-content:
 
     Content for everyone
-    ###:IF: grp_one ### 
+
+    ###:IF: group_one ### 
     Content for group one
     ###:ELSE:###
     Content not for group one
     ###:ENDIF:###
-    ###:IF: grp_two ### 
+
+    ###:IF: group_two ### 
     Content for group two
     ###:ENDIF:###
 
